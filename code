@@ -1,0 +1,43 @@
+#include <iso646.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <string.h>
+#define TAILLE_MAX 120
+
+
+FILE* fichier; char c;char nomfichier[30]= "abc2026-01-12.html" ; int ASCII[600];
+int compteur = 0; int balise = 0;char TAB[200];
+int main(int argc, char *argv[])
+{
+ 	printf("argc: %d\n",argc);
+	if (argc==2){
+		strcpy(nomfichier,argv[1]);
+ 		printf("%s\n", nomfichier);}
+	
+	fichier=fopen(nomfichier, "r");
+ 	printf("OK EOF=%d\n", EOF);
+	if (fichier == NULL) {
+		printf ("texte non ouvert\n");exit(6);}
+	while ( (c =fgetc(fichier))!= EOF) {
+		if (c == '<'){
+			balise = 1;}
+		if (c == '>'){ 
+			balise = 0;}
+
+		if (balise == 0){
+			if (c != '>')
+				if (c != ' ')
+					printf("%c",c);}
+			
+			
+		}
+	while (fgets(TAB[], fichier) != NULL) {
+		compteur ++;
+		if (compteur >= 250){
+			for (int i = i ; i<= 26; i++)
+			
+			}
+
+		}
+}
